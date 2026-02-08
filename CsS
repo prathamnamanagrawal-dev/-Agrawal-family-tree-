@@ -1,0 +1,52 @@
+.app {
+  font-family: 'Playfair Display', serif;
+  background: #f8f5f0;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.title {
+  text-align: center;
+  color: #5b1b1b;
+}
+
+.node-container {
+  margin-left: 30px;
+  position: relative;
+}
+
+.person-card {
+  background: linear-gradient(135deg, #7b1e1e, #a13b3b);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 10px 0;
+  width: fit-content;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.person-card:hover {
+  transform: translateY(-2px);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.nickname {
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
+.spouse {
+  font-size: 0.9em;
+  color: #f5d38c;
+}
+
+.children {
+  border-left: 2px solid #c9a44c;
+  margin-left: 20px;
+  padding-left: 20px;
+}
