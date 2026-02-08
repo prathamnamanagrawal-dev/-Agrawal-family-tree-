@@ -1,0 +1,219 @@
+// FamilyTreeApp.js
+import { useState } from "react";
+import "./FamilyTreeApp.css";
+
+// ================= FAMILY DATA =================
+export const familyTree = {
+  name: "KaluRam Agrawal ji",
+  children: [
+    { name: "Ram Kumar Agrawal ji" },
+    {
+      name: "Shrinarayan Agrawal ji",
+      spouse: "Laxmi Devi Agrawal",
+      children: [
+        {
+          name: "Ram Kisan Agrawal ji",
+          spouse: "Birdi Bai Agrawal",
+          children: [
+            {
+              name: "Ram Dayal Agrawal ji",
+              spouse: "Anguri Devi Agrawal",
+              children: [
+                {
+                  name: "Govardhan Agrawal",
+                  spouse: "Lalita Agrawal",
+                  children: [
+                    { name: "Komal Agrawal", spouse: "Hari Shankar Agrawal", children: [ { name: "Kaira Agrawal" } ] },
+                    { name: "Ayush Agrawal" },
+                    { name: "Payal Agrawal", spouse: "Ram Krishna (Happy) Shaoo" }
+                  ]
+                },
+                {
+                  name: "Manish Kumar Agrawal",
+                  spouse: "Nidhi Agrawal",
+                  children: [
+                    { name: "Aaditya Agrawal" },
+                    { name: "Pratham Agrawal", nickname: "Naman" }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "Om Prakash Agrawal ji",
+              spouse: "Nirmala Devi Agrawal",
+              children: [
+                {
+                  name: "Kamlesh Agrawal",
+                  spouse: "Pinki Agrawal",
+                  children: [
+                    { name: "Harsh Agrawal", nickname: "Keshu", spouse: "Khushboo Dua" },
+                    { name: "Pulkit Agrawal", nickname: "Chuchu" }
+                  ]
+                },
+                {
+                  name: "Vimlesh Agrawal",
+                  spouse: "Rekha Agrawal",
+                  children: [
+                    { name: "Nikunj Agrawal" },
+                    { name: "Aditi Agrawal" }
+                  ]
+                },
+                {
+                  name: "Bunty Agrawal",
+                  spouse: "Shikha Agrawal",
+                  children: [ { name: "Kshitij Agrawal" } ]
+                }
+              ]
+            },
+            {
+              name: "Nand Kishore Agrawal ji",
+              spouse: "Sushila Devi Agrawal",
+              children: [
+                {
+                  name: "Ajay Agrawal",
+                  spouse: "Aarti Agrawal",
+                  children: [ { name: "Tanisha Agrawal" }, { name: "Divanshi Agrawal" } ]
+                },
+                {
+                  name: "Pintu Agrawal",
+                  spouse: "Sweta Agrawal",
+                  children: [ { name: "Tejas Agrawal" }, { name: "Ritika Agrawal", nickname: "Gudia" } ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Gajanan Agrawal ji",
+          spouse: "Shanti Devi Agrawal",
+          children: [
+            {
+              name: "Shyam Sunder Agrawal ji",
+              spouse: "Kusum Agrawal",
+              children: [
+                { name: "Satish Agrawal", nickname: "Rama", spouse: "Khushboo Agrawal", children: [ { name: "Krishna Agrawal" }, { name: "Aaradhya Agrawal", nickname: "Radhe" } ] }
+              ]
+            },
+            {
+              name: "Ratan Lal Agrawal ji",
+              spouse: "Gaytri Agrawal",
+              children: [
+                { name: "Arun Agrawal", spouse: "Saroj Agrawal", children: [ { name: "Aditya Agrawal", nickname: "Adi" }, { name: "Aditi Agrawal", nickname: "Shiva" } ] },
+                { name: "Dhiraj Agrawal", spouse: "Shaily Agrawal", children: [ { name: "Siddhi Agrawal" }, { name: "Siddhant Agrawal" } ] }
+              ]
+            },
+            {
+              name: "Makhan Lal Agrawal ji",
+              spouse: "Madhu Agrawal",
+              children: [
+                { name: "Mukesh Agrawal", spouse: "Varsha Agrawal", children: [ { name: "Eshana Agrawal", nickname: "Khushi" }, { name: "Aarna Agrawal", nickname: "Kuhoo" } ] },
+                { name: "Rupesh Agrawal", nickname: "Chotu", spouse: "Jyoti Agrawal", children: [ { name: "Diya Agrawal" } ] }
+              ]
+            },
+            {
+              name: "Ram Swaroop Agrawal ji",
+              spouse: "Kiran Agrawal",
+              children: [
+                { name: "Amit Agrawal", spouse: "Neha Agrawal", children: [ { name: "Aarav Agrawal", nickname: "Ishu" }, { name: "Vedansh Agrawal" } ] },
+                { name: "Sumit Agrawal", spouse: "Amrita Agrawal", children: [ { name: "Misska Agrawal" }, { name: "Neil Agrawal" } ] }
+              ]
+            },
+            {
+              name: "Babli Agrawal ji",
+              spouse: "Usha Agrawal",
+              children: [
+                { name: "Praful Agrawal", spouse: "Renu Agrawal", children: [ { name: "Kanika Agrawal" }, { name: "Anshika Agrawal" }, { name: "Archit Agrawal" } ] },
+                { name: "Pramod Agrawal", spouse: "Manisha Agrawal", children: [ { name: "Aanya Agrawal" }, { name: "Arohi Agrawal" }, { name: "Misti Agrawal" } ] },
+                { name: "Prakash Agrawal", nickname: "Kaku", spouse: "Juhi Agrawal", children: [ { name: "Vivan Agrawal" }, { name: "Reyan Agrawal" } ] }
+              ]
+            },
+            {
+              name: "Suresh Agrawal ji",
+              spouse: "Chanda Agrawal",
+              children: [ { name: "Saurabh Agrawal", nickname: "Kannu", spouse: "Neha Agrawal", children: [ { name: "Kashvi Agrawal" }, { name: "Krishvi Agrawal" } ] } ]
+            }
+          ]
+        },
+        {
+          name: "Ram Gopal Agrawal ji",
+          spouse: "Laxmi Devi Agrawal",
+          children: [
+            {
+              name: "Sita Ram Agrawal ji",
+              spouse: "Rukhmani Devi Agrawal",
+              children: [
+                { name: "Rishi Agrawal", nickname: "Tillu", spouse: "Susma Agrawal", children: [ { name: "Subhi Agrawal" }, { name: "Kunal Agrawal" } ] },
+                { name: "Dheeraj Agrawal", nickname: "Vicky", spouse: "Chanchal Agrawal", children: [ { name: "Aditya Agrawal" }, { name: "Udit Agrawal" } ] }
+              ]
+            },
+            {
+              name: "Radhe Shyam Agrawal ji",
+              spouse: "Kanta Devi Agrawal",
+              children: [
+                { name: "Rajesh Agrawal", nickname: "Ashu", spouse: "Megha Agrawal", children: [ { name: "Laxita Agrawal", nickname: "Nishu" }, { name: "Shreyanshi Agrawal", nickname: "Kuhu" }, { name: "Preksha Agrawal" } ] },
+                { name: "Rupesh Agrawal", nickname: "Goldy", spouse: "Ekta Agrawal", children: [ { name: "Ekagra Agrawal" }, { name: "Rupanshi Agrawal" } ] }
+              ]
+            },
+            {
+              name: "Murari Lal Agrawal ji",
+              spouse: "Kanta Agrawal",
+              children: [
+                { name: "Abhishek Agrawal", nickname: "Minku", spouse: "Tripti Agrawal", children: [ { name: "Aarav Agrawal" }, { name: "Yashi Agrawal" } ] },
+                { name: "Anurag Agrawal", nickname: "Pampu", spouse: "Sapna Agrawal", children: [ { name: "Vidhi Agrawal" }, { name: "Siya Agrawal" }, { name: "Shivanshi Agrawal" } ] },
+                { name: "Abhishar Agrawal", nickname: "Sonu", spouse: "Madhu Agrawal", children: [ { name: "Ayansh Agrawal" }, { name: "Aarika Agrawal" } ] }
+              ]
+            },
+            {
+              name: "Lal Chand Agrawal ji",
+              nickname: "Lallu",
+              spouse: "Durgi Agrawal",
+              children: [ { name: "Deepak Agrawal", nickname: "Kanha", spouse: "Rashi Agrawal", children: [ { name: "Aadhya Agrawal" } ] } ]
+            },
+            {
+              name: "Anil Agrawal ji",
+              spouse: "Sushma Agrawal",
+              children: [
+                { name: "Shivang Agrawal", spouse: "Jyoti Agrawal", children: [ { name: "Divyesh Agrawal" } ] },
+                { name: "Narayan Agrawal" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+// ================= COMPONENT =================
+function PersonNode({ person }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="node-container">
+      <div className="person-card" onClick={() => setOpen(!open)}>
+        <div className="name">
+          {person.name}
+          {person.nickname && <span className="nickname"> ({person.nickname})</span>}
+        </div>
+        {person.spouse && <div className="spouse">⚭ {person.spouse}</div>}
+      </div>
+
+      {open && person.children && (
+        <div className="children">
+          {person.children.map((child, index) => (
+            <PersonNode key={index} person={child} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function FamilyTreeApp() {
+  return (
+    <div className="app">
+      <h1 className="title">Agrawal Family Tree</h1>
+      <PersonNode person={familyTree} />
+    </div>
+  );
+}
